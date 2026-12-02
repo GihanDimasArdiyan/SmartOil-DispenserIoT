@@ -1,0 +1,10 @@
+.git
+.env
+.vscode
+.venv
+backend/.venv
+**/__pycache__
+**/*.pyc
+mysql_data
+frontend/desktop
+docker-compose.yml

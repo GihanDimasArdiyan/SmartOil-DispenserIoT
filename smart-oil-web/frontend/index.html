@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartOil</title>
+    <link rel="icon" type="image/png" href="/static/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/static/assets/logo.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body class="antialiased min-h-screen">
+    <!-- Backdrop Khusus Mobile Drawer -->
+    <div
+      id="sidebarBackdrop"
+      class="fixed inset-0 bg-slate-950/50 z-30 hidden lg:hidden"
+      aria-hidden="true"
+    ></div>
+
+    <div class="min-h-screen flex overflow-x-clip">
+      <!-- ================= SIDEBAR ================= -->
+      <aside
+        id="sidebar"
+        aria-label="Navigasi Utama"
+        class="app-sidebar sidebar-bg shrink-0 flex flex-col justify-between p-4 text-white"
+      >
+        <!-- Tombol Toggle Modern di Tepi Sidebar (Desktop) -->
+        <button
+          id="btnDesktopToggle"
+          type="button"
+          aria-controls="sidebar"
+          aria-expanded="true"
+          aria-label="Perkecil atau Perluas Sidebar"
+          title="Perkecil / Perluas Sidebar"
+          class="sidebar-edge-toggle hidden lg:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+        >
+          <svg
+            class="w-3.5 h-3.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
+        </button>
+
+        <div>
+          <!-- Brand + Tombol Tutup Mobile -->
+          <div
+            class="sidebar-brand-row flex items-center justify-between px-1.5 pt-0.5 pb-7 gap-2"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div
+                class="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm shrink-0 overflow-hidden"
+              >
+                <img
+                  src="/static/assets/logo.png"
+                  alt="Logo SmartOil"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div class="sidebar-label min-w-0">
+                <div
+                  class="font-bold text-base tracking-tight leading-tight truncate"
+                >
+                  SmartOil
+                </div>
+                <div class="text-[11px] text-teal-200/75 truncate">
+                  DispenserIoT
+                </div>
+              </div>
+            </div>
+
+            <button
+              id="btnMobileClose"
+              type="button"
+              aria-label="Tutup Menu"
+              class="lg:hidden p-1.5 rounded-lg text-teal-100/80 hover:text-white hover:bg-white/10"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Menu Inti (3 Halaman) -->
+          <nav class="space-y-1.5">
+            <button
+              type="button"
+              data-view="dashboard"
+              data-tooltip="Dashboard"
+              aria-label="Dashboard"
+              aria-current="page"
+              class="nav-item active"
+            >
+              <span class="nav-item-main flex items-center gap-3">
+                <svg
+                  class="w-5 h-5 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  viewBox="0 0 24 24"
+                >
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+                <span class="sidebar-label">Dashboard</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              data-view="reports"
+              data-tooltip="Laporan & Log"
+              aria-label="Laporan dan Log"
+              class="nav-item"
+            >
+              <span class="nav-item-main flex items-center gap-3">
+                <svg
+                  class="w-5 h-5 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                  />
+                </svg>
+                <span class="sidebar-label">Laporan &amp; Log</span>
+              </span>
+              <span
+                id="sidebarFaultBadge"
+                class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#e05a47] text-white tabular-nums"
+                >0</span
+              >
+            </button>
+
+            <button
+              type="button"
+              data-view="calibration"
+              data-tooltip="Kalibrasi"
+              aria-label="Kalibrasi"
+              class="nav-item"
+            >
+              <span class="nav-item-main flex items-center gap-3">
+                <svg
+                  class="w-5 h-5 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+                  />
+                </svg>
+                <span class="sidebar-label">Kalibrasi</span>
+              </span>
+              <span
+                id="sidebarCalDot"
+                class="hidden w-2 h-2 rounded-full bg-[#d9f99d]"
+                title="Kalibrasi gelas ukur siap"
+              ></span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Kelompok Bawah Sidebar: Status Sistem + Tombol Logout -->
+        <div class="sidebar-footer">
+          <!-- Status Sistem Bawah (Penuh saat Terbuka) -->
+          <div
+            class="sidebar-status-full rounded-xl bg-white/5 border border-white/10 p-3.5 space-y-2 text-xs"
+          >
+            <div class="flex items-center justify-between text-teal-200/75">
+              <span>MQTT Broker</span>
+              <span id="sidebarBrokerStatus" class="font-semibold text-white"
+                >Memeriksa...</span
+              >
+            </div>
+            <div class="flex items-center justify-between text-teal-200/75">
+              <span>IP Perangkat</span>
+              <span
+                id="sidebarIpText"
+                class="font-semibold text-white tabular-nums"
+                >-</span
+              >
+            </div>
+            <div class="flex items-center justify-between text-teal-200/75">
+              <span>Debit Aktif</span>
+              <span class="font-semibold text-[#d9f99d] tabular-nums"
+                ><span id="sidebarMlps">13.75</span> mL/s</span
+              >
+            </div>
+          </div>
+
+          <!-- Status Sistem Bawah (Ikon Ringkas saat Mini Rail) -->
+          <div
+            id="sidebarStatusCompact"
+            title="Status Koneksi MQTT"
+            class="sidebar-status-compact items-center justify-center w-11 h-11 mx-auto rounded-xl bg-white/5 border border-white/10 relative"
+          >
+            <svg
+              class="w-4 h-4 text-teal-200"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"
+              />
+            </svg>
+            <span
+              id="sidebarCompactDot"
+              class="absolute top-2 right-2 w-2 h-2 rounded-full bg-slate-400"
+            ></span>
+          </div>
+
+          <!-- Tombol Logout -->
+          <a
+            href="/logout"
+            data-tooltip="Logout"
+            aria-label="Logout"
+            class="btn-logout"
+          >
+            <svg
+              class="w-[18px] h-[18px] shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="sidebar-label">Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- ================= AREA KONTEN UTAMA ================= -->
+      <div class="flex-1 min-w-0 flex flex-col">
+        <!-- Top Header -->
+        <header class="bg-white border-b border-[#e6eceb] sticky top-0 z-20">
+          <div
+            class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <!-- Tombol Menu Mobile (Hanya di Layar < 1024px) -->
+              <button
+                id="btnMobileOpen"
+                type="button"
+                aria-controls="sidebar"
+                aria-expanded="false"
+                aria-label="Buka Menu Navigasi"
+                class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M4 7h16M4 12h10M4 17h16"
+                  />
+                </svg>
+              </button>
+
+              <div class="min-w-0">
+                <h1
+                  id="pageTitle"
+                  class="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate"
+                >
+                  Dashboard
+                </h1>
+                <p
+                  id="pageSubtitle"
+                  class="hidden sm:block text-xs text-slate-500 truncate"
+                ></p>
+              </div>
+            </div>
+
+            <!-- Status Pills -->
+            <div class="flex items-center gap-2 text-xs font-semibold shrink-0">
+              <span
+                id="wsBadge"
+                class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-slate-600"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span
+                >Server
+              </span>
+              <span
+                id="deviceBadge"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-red-200 bg-red-50 text-red-700"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>ESP32
+                Offline
+              </span>
+              <span
+                id="pumpBadge"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Pompa
+                OFF
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+          <!-- Global Alert -->
+          <div
+            id="alertBox"
+            role="alert"
+            aria-live="polite"
+            class="hidden rounded-xl border px-4 py-3 text-sm font-medium"
+          ></div>
+
+          <!-- Banner Kalibrasi Otomatis -->
+          <div
+            id="calReadyBanner"
+            class="hidden rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+          >
+            <div class="text-sm text-amber-950">
+              <strong>Kalibrasi siap dilakukan:</strong> Pengisian terakhir
+              selesai dalam <strong id="bannerRunSec">0</strong> detik. Masukkan
+              volume asli hasil gelas ukur jika ingin menyempurnakan debit
+              pompa.
+            </div>
+            <button
+              id="btnBannerGoCal"
+              type="button"
+              class="px-3.5 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold"
+            >
+              Buka Kalibrasi
+            </button>
+          </div>
+
+          <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+          <div
+            id="view-dashboard"
+            class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start"
+          >
+            <!-- Kolom Kiri: Kontrol + 2 KPI -->
+            <section class="xl:col-span-4 space-y-4">
+              <div
+                class="hero-bg rounded-2xl p-5 text-white shadow-sm space-y-4"
+              >
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="text-base font-bold tracking-tight">
+                      Kontrol Pengisian
+                    </h2>
+                    <p class="text-xs text-teal-100/85 mt-0.5">
+                      Takaran waktu &amp; proteksi aliran
+                    </p>
+                  </div>
+                  <span
+                    id="statusText"
+                    class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold tracking-wide uppercase"
+                  >
+                    SIAP
+                  </span>
+                </div>
+
+                <div class="pt-1">
+                  <div
+                    class="flex items-baseline justify-between gap-2 tabular-nums"
+                  >
+                    <div>
+                      <span
+                        id="volNow"
+                        class="text-4xl font-extrabold text-[#d9f99d] leading-none"
+                        >0</span
+                      >
+                      <span class="text-sm font-medium text-teal-100 ml-1"
+                        >/ <span id="volTarget">0</span> mL</span
+                      >
+                    </div>
+                    <span id="heroPct" class="text-sm font-bold text-white"
+                      >0%</span
+                    >
+                  </div>
+
+                  <div
+                    id="progressTrack"
+                    role="progressbar"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    class="mt-3 w-full h-2 rounded-full bg-black/25 overflow-hidden"
+                  >
+                    <div
+                      id="progressBar"
+                      class="h-full bg-[#d9f99d] transition-all duration-200 rounded-full"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-0.5 text-xs tabular-nums">
+                  <div class="rounded-lg bg-black/15 px-3 py-2">
+                    <div class="text-teal-200/80 text-[11px]">
+                      Debit Terkalibrasi
+                    </div>
+                    <div class="font-bold text-white mt-0.5">
+                      <span id="heroMlps">13.75</span> mL/s
+                    </div>
+                  </div>
+                  <div class="rounded-lg bg-black/15 px-3 py-2">
+                    <div class="text-teal-200/80 text-[11px]">
+                      Estimasi Durasi
+                    </div>
+                    <div
+                      id="heroEstDuration"
+                      class="font-bold text-white mt-0.5"
+                    >
+                      0,0 detik
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="grid grid-cols-4 gap-2"
+                  aria-label="Preset Volume Cepat"
+                >
+                  <button
+                    type="button"
+                    data-preset="250"
+                    class="preset-btn py-1.5 rounded-lg bg-white/15 hover:bg-white hover:text-[#0b5d56] text-xs font-bold transition"
+                  >
+                    250 mL
+                  </button>
+                  <button
+                    type="button"
+                    data-preset="500"
+                    class="preset-btn py-1.5 rounded-lg bg-white/15 hover:bg-white hover:text-[#0b5d56] text-xs font-bold transition"
+                  >
+                    500 mL
+                  </button>
+                  <button
+                    type="button"
+                    data-preset="1000"
+                    class="preset-btn py-1.5 rounded-lg bg-white/15 hover:bg-white hover:text-[#0b5d56] text-xs font-bold transition"
+                  >
+                    1 L
+                  </button>
+                  <button
+                    type="button"
+                    data-preset="2000"
+                    class="preset-btn py-1.5 rounded-lg bg-white/15 hover:bg-white hover:text-[#0b5d56] text-xs font-bold transition"
+                  >
+                    2 L
+                  </button>
+                </div>
+
+                <div class="space-y-2.5">
+                  <div>
+                    <label for="targetInput" class="sr-only"
+                      >Target Volume dalam mL</label
+                    >
+                    <input
+                      id="targetInput"
+                      type="number"
+                      min="1"
+                      max="5000"
+                      placeholder="Masukkan target (1 - 5000 mL)"
+                      class="w-full px-3.5 py-2.5 text-sm font-semibold text-slate-900 placeholder:text-slate-400 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#d9f99d] tabular-nums"
+                    />
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <button
+                      id="btnStart"
+                      type="button"
+                      class="py-2.5 px-3 rounded-xl bg-[#d9f99d] hover:bg-[#c8f07e] disabled:opacity-45 disabled:cursor-not-allowed text-[#072c2a] font-extrabold text-sm transition"
+                    >
+                      Mulai Isi
+                    </button>
+                    <button
+                      id="btnStop"
+                      type="button"
+                      class="py-2.5 px-3 rounded-xl bg-[#e05a47] hover:bg-[#c84937] text-white font-extrabold text-sm transition"
+                    >
+                      STOP DARURAT
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <article class="card-surface p-4 space-y-1.5">
+                  <div class="text-xs font-medium text-slate-500">
+                    Volume Hari Ini
+                  </div>
+                  <div
+                    class="text-2xl font-extrabold text-slate-900 tabular-nums leading-tight"
+                  >
+                    <span id="kpiTodayMl">0</span
+                    ><span class="text-xs font-semibold text-slate-500 ml-1"
+                      >mL</span
+                    >
+                  </div>
+                  <div class="text-xs text-slate-500 tabular-nums">
+                    <span id="kpiTodaySessions">0</span> sesi hari ini
+                  </div>
+                </article>
+
+                <article class="card-surface p-4 space-y-1.5">
+                  <div class="text-xs font-medium text-slate-500">
+                    Total Kumulatif
+                  </div>
+                  <div
+                    class="text-2xl font-extrabold text-slate-900 tabular-nums leading-tight"
+                  >
+                    <span id="kpiAllMl">0</span
+                    ><span class="text-xs font-semibold text-slate-500 ml-1"
+                      >mL</span
+                    >
+                  </div>
+                  <div class="text-xs text-slate-500 tabular-nums">
+                    <span id="kpiAllSessions">0</span> total sesi
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- Kolom Kanan: Statistik + Sesi Terbaru + Analitik -->
+            <div class="xl:col-span-8 space-y-5">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                <section
+                  class="card-surface p-5 md:col-span-6 flex flex-col justify-between"
+                >
+                  <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-sm font-bold text-slate-900">
+                      Statistik Pengisian
+                    </h2>
+                    <span
+                      id="donutTotalBadge"
+                      class="text-xs font-semibold text-slate-500 tabular-nums"
+                      >0 sesi</span
+                    >
+                  </div>
+
+                  <div class="flex items-center justify-between gap-4">
+                    <div class="relative w-32 h-32 shrink-0">
+                      <svg
+                        class="w-full h-full -rotate-90"
+                        viewBox="0 0 88 88"
+                        aria-label="Distribusi Status Pengisian"
+                      >
+                        <circle
+                          cx="44"
+                          cy="44"
+                          r="28"
+                          fill="none"
+                          stroke="#e6f1f0"
+                          stroke-width="22"
+                        />
+                        <circle
+                          id="donutSuccess"
+                          cx="44"
+                          cy="44"
+                          r="28"
+                          fill="none"
+                          stroke="#0b5d56"
+                          stroke-width="22"
+                          stroke-dasharray="0 176"
+                          stroke-dashoffset="0"
+                        />
+                        <circle
+                          id="donutCancel"
+                          cx="44"
+                          cy="44"
+                          r="28"
+                          fill="none"
+                          stroke="#f5b727"
+                          stroke-width="22"
+                          stroke-dasharray="0 176"
+                          stroke-dashoffset="0"
+                        />
+                        <circle
+                          id="donutFault"
+                          cx="44"
+                          cy="44"
+                          r="28"
+                          fill="none"
+                          stroke="#e05a47"
+                          stroke-width="22"
+                          stroke-dasharray="0 176"
+                          stroke-dashoffset="0"
+                        />
+                      </svg>
+                      <div
+                        class="absolute inset-0 flex items-center justify-center pointer-events-none"
+                      >
+                        <span
+                          id="donutCenterPct"
+                          class="text-sm font-extrabold text-slate-900 bg-white/95 px-2 py-0.5 rounded-full tabular-nums"
+                          >0%</span
+                        >
+                      </div>
+                    </div>
+
+                    <ul class="flex-1 space-y-2.5 text-xs tabular-nums">
+                      <li class="flex items-center justify-between gap-2">
+                        <span
+                          class="inline-flex items-center gap-2 font-semibold text-slate-700"
+                        >
+                          <span
+                            class="w-2.5 h-2.5 rounded-full bg-[#0b5d56]"
+                          ></span
+                          >Selesai
+                        </span>
+                        <span class="text-slate-600"
+                          ><strong id="statSuccessCount" class="text-slate-900"
+                            >0</strong
+                          >
+                          (<span id="statSuccessPct">0%</span>)</span
+                        >
+                      </li>
+                      <li class="flex items-center justify-between gap-2">
+                        <span
+                          class="inline-flex items-center gap-2 font-semibold text-slate-700"
+                        >
+                          <span
+                            class="w-2.5 h-2.5 rounded-full bg-[#f5b727]"
+                          ></span
+                          >Dibatalkan
+                        </span>
+                        <span class="text-slate-600"
+                          ><strong id="statCancelCount" class="text-slate-900"
+                            >0</strong
+                          >
+                          (<span id="statCancelPct">0%</span>)</span
+                        >
+                      </li>
+                      <li class="flex items-center justify-between gap-2">
+                        <span
+                          class="inline-flex items-center gap-2 font-semibold text-slate-700"
+                        >
+                          <span
+                            class="w-2.5 h-2.5 rounded-full bg-[#e05a47]"
+                          ></span
+                          >Gangguan
+                        </span>
+                        <span class="text-slate-600"
+                          ><strong id="statFaultCount" class="text-slate-900"
+                            >0</strong
+                          >
+                          (<span id="statFaultPct">0%</span>)</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                </section>
+
+                <section
+                  class="card-surface p-5 md:col-span-6 flex flex-col justify-between"
+                >
+                  <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-bold text-slate-900">
+                      Sesi Terbaru
+                    </h2>
+                    <button
+                      id="btnViewAllReports"
+                      type="button"
+                      class="text-xs font-bold text-[#0b5d56] hover:underline"
+                    >
+                      Lihat Semua →
+                    </button>
+                  </div>
+
+                  <ul
+                    id="recentSessionsList"
+                    class="divide-y divide-slate-100 text-xs tabular-nums flex-1"
+                  >
+                    <li class="py-6 text-center text-slate-400">
+                      Belum ada sesi pengisian.
+                    </li>
+                  </ul>
+                </section>
+              </div>
+
+              <section class="card-surface p-5">
+                <div
+                  class="flex flex-wrap items-center justify-between gap-3 mb-4"
+                >
+                  <div>
+                    <h2 class="text-sm font-bold text-slate-900">
+                      Analitik Volume
+                    </h2>
+                    <div
+                      class="flex items-center gap-4 mt-1.5 text-xs text-slate-600"
+                    >
+                      <span class="inline-flex items-center gap-1.5"
+                        ><span
+                          class="w-2.5 h-2.5 rounded-full bg-[#0b5d56]"
+                        ></span
+                        >Volume Aktual</span
+                      >
+                      <span class="inline-flex items-center gap-1.5"
+                        ><span
+                          class="w-2.5 h-2.5 rounded-full bg-[#17968d]"
+                        ></span
+                        >Target Volume</span
+                      >
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span
+                      id="chartScaleLabel"
+                      class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 tabular-nums"
+                      >Maks: 1.000 mL</span
+                    >
+                    <button
+                      id="btnRefreshData"
+                      type="button"
+                      class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
+                    >
+                      Segarkan
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex items-stretch gap-3 h-44">
+                  <div
+                    id="chartYAxis"
+                    class="hidden sm:flex flex-col justify-between text-[11px] font-medium text-slate-400 tabular-nums pb-6 select-none"
+                  >
+                    <span>1.000</span>
+                    <span>750</span>
+                    <span>500</span>
+                    <span>250</span>
+                    <span>0</span>
+                  </div>
+                  <div
+                    id="volumeBarChart"
+                    class="flex-1 grid grid-cols-12 gap-2 sm:gap-3 items-stretch h-full"
+                  ></div>
+                </div>
+                <p
+                  id="chartEmptyNote"
+                  class="hidden mt-3 text-center text-xs text-slate-500"
+                >
+                  Belum ada sesi tercatat di database. Grafik akan terisi
+                  otomatis setelah pengisian selesai.
+                </p>
+              </section>
+            </div>
+          </div>
+
+          <!-- ==================== VIEW 2: LAPORAN & LOG ==================== -->
+          <section id="view-reports" class="hidden space-y-5">
+            <div class="card-surface p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div
+                  class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl"
+                  role="tablist"
+                >
+                  <button
+                    id="tabSessions"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    class="px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-white text-slate-900 shadow-sm"
+                  >
+                    Riwayat Pengisian
+                  </button>
+                  <button
+                    id="tabEvents"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900"
+                  >
+                    Log Aktivitas MQTT
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="relative">
+                    <label for="reportSearch" class="sr-only"
+                      >Cari riwayat atau log</label
+                    >
+                    <svg
+                      class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle cx="11" cy="11" r="7" />
+                      <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+                    </svg>
+                    <input
+                      id="reportSearch"
+                      type="search"
+                      placeholder="Cari volume, status, log..."
+                      class="w-48 sm:w-56 pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white"
+                    />
+                  </div>
+
+                  <label for="statusFilter" class="sr-only"
+                    >Filter Status</label
+                  >
+                  <select
+                    id="statusFilter"
+                    class="px-3 py-1.5 text-xs sm:text-sm font-medium border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                  >
+                    <option value="">Semua Status</option>
+                    <option value="SELESAI">Selesai</option>
+                    <option value="TIDAK_ADA_ALIRAN">Tidak Ada Aliran</option>
+                    <option value="DIBATALKAN">Dibatalkan</option>
+                  </select>
+
+                  <a
+                    id="btnExportCsv"
+                    href="/api/reports/export.csv"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-[#0b5d56] hover:bg-[#084742] text-white transition"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"
+                      />
+                    </svg>
+                    <span>Unduh CSV</span>
+                  </a>
+                </div>
+              </div>
+
+              <div id="panelSessions" class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr
+                      class="border-b border-slate-200 text-xs font-semibold text-slate-500"
+                    >
+                      <th class="py-3 pr-3">ID</th>
+                      <th class="py-3 px-3">Volume Aktual</th>
+                      <th class="py-3 px-3">Target</th>
+                      <th class="py-3 px-3">Durasi</th>
+                      <th class="py-3 px-3">Debit</th>
+                      <th class="py-3 px-3">Status</th>
+                      <th class="py-3 pl-3 text-right">Waktu</th>
+                    </tr>
+                  </thead>
+                  <tbody
+                    id="sessionTableBody"
+                    class="divide-y divide-slate-100 tabular-nums"
+                  >
+                    <tr>
+                      <td colspan="7" class="py-8 text-center text-slate-400">
+                        Memuat data...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div id="panelEvents" class="hidden">
+                <ul
+                  id="eventList"
+                  class="space-y-2 max-h-[520px] overflow-y-auto pr-1"
+                >
+                  <li class="py-8 text-center text-sm text-slate-400">
+                    Memuat log aktivitas...
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== VIEW 3: KALIBRASI ==================== -->
+          <section id="view-calibration" class="hidden space-y-5">
+            <div
+              class="card-surface p-5 flex flex-wrap items-center justify-between gap-4"
+            >
+              <div>
+                <div
+                  class="text-xs font-semibold uppercase tracking-wider text-slate-500"
+                >
+                  Konstanta Debit Tersimpan (NVS ESP32)
+                </div>
+                <div
+                  class="mt-1 text-3xl font-extrabold text-slate-900 tabular-nums"
+                >
+                  <span id="calCurrentMlps">13.75</span>
+                  <span class="text-sm font-semibold text-slate-500"
+                    >mL/detik</span
+                  >
+                </div>
+              </div>
+              <div class="text-xs text-slate-600 max-w-md leading-relaxed">
+                <strong class="text-slate-900"></strong>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="card-surface p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-sm font-bold text-slate-900">
+                    1. Kalibrasi Hasil Gelas Ukur
+                  </h2>
+                  <span
+                    id="calActualBadge"
+                    class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600"
+                  >
+                    Menunggu Sesi
+                  </span>
+                </div>
+
+                <div
+                  id="calActualLocked"
+                  class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600 leading-relaxed"
+                >
+                  <strong></strong>
+                </div>
+
+                <div id="calActualBox" class="hidden space-y-3">
+                  <div
+                    class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950"
+                  >
+                    Durasi pengisian terakhir:
+                    <strong id="lastRunSec">0</strong> detik. Ukur volume minyak
+                    aktual pada gelas ukur, lalu masukkan angkanya di bawah ini.
+                  </div>
+                  <div class="flex gap-2">
+                    <label for="actualMlInput" class="sr-only"
+                      >Volume Asli (mL)</label
+                    >
+                    <input
+                      id="actualMlInput"
+                      type="number"
+                      min="1"
+                      max="5000"
+                      placeholder="Volume asli gelas ukur (mL)"
+                      class="flex-1 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-600 tabular-nums"
+                    />
+                    <button
+                      id="btnCalActual"
+                      type="button"
+                      class="px-4 py-2.5 text-xs font-bold rounded-xl bg-[#0b5d56] hover:bg-[#084742] text-white transition"
+                    >
+                      Simpan Kalibrasi
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-surface p-5 space-y-4">
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900">
+                    2. Atur Debit Manual
+                  </h2>
+                  <p class="text-xs text-slate-500 mt-1">
+                    Masukkan langsung nilai debit pada rentang
+                    <strong>1.0 – 200.0 mL/s</strong>
+                  </p>
+                </div>
+
+                <div class="flex gap-2">
+                  <label for="manualMlpsInput" class="sr-only"
+                    >Nilai Debit Manual (mL/s)</label
+                  >
+                  <input
+                    id="manualMlpsInput"
+                    type="number"
+                    step="0.01"
+                    min="1"
+                    max="200"
+                    placeholder="Contoh: 13.75"
+                    class="flex-1 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-600 tabular-nums"
+                  />
+                  <button
+                    id="btnManualDebit"
+                    type="button"
+                    class="px-4 py-2.5 text-xs font-bold rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-45 disabled:cursor-not-allowed text-white transition"
+                  >
+                    Terapkan
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/static/js/main.js"></script>
+  </body>
+</html>

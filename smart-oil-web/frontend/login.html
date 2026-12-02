@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartOil</title>
+    <link rel="icon" type="image/png" href="/static/assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/login.css" />
+  </head>
+  <body>
+    <div class="login-shell">
+      <!-- Latar Gelombang Organik Kiri -->
+      <div class="wave-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+          <path
+            d="M0,0 L760,0 C690,115 620,175 680,310 C745,455 835,540 735,710 C675,810 620,865 560,900 L0,900 Z"
+            fill="#092622"
+          />
+          <path
+            d="M0,0 L650,0 C585,120 530,210 610,360 C685,500 725,620 620,765 C565,840 505,875 450,900 L0,900 Z"
+            fill="#0c665c"
+            opacity="0.55"
+          />
+          <path
+            d="M720,0 C665,115 605,180 662,315 C720,455 805,535 705,710 C650,805 595,860 540,900"
+            fill="none"
+            stroke="#d9f99d"
+            stroke-width="3"
+            stroke-opacity="0.35"
+          />
+        </svg>
+      </div>
+
+      <div class="login-container">
+        <!-- Sisi Kiri: Brand + Ilustrasi Dispenser Oli IoT -->
+        <aside class="visual-side">
+          <!-- <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2.5C12 2.5 5.5 10.2 5.5 15a6.5 6.5 0 0 0 13 0C18.5 10.2 12 2.5 12 2.5Z"
+                  fill="#f59e0b"
+                />
+                <path
+                  d="M12 9.5c0 0-2.6 3.1-2.6 5.1a2.6 2.6 0 0 0 5.2 0c0-2-2.6-5.1-2.6-5.1Z"
+                  fill="#092622"
+                />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <strong>SmartOil</strong>
+              <span>DispenserIoT</span>
+            </span>
+          </div> -->
+
+          <div class="visual-hero">
+            <svg
+              class="visual-svg"
+              viewBox="0 0 460 340"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M278 62 C302 42 338 42 362 62"
+                stroke="#d9f99d"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                opacity="0.45"
+              />
+              <path
+                d="M294 80 C310 67 330 67 346 80"
+                stroke="#d9f99d"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                opacity="0.75"
+              />
+              <circle cx="320" cy="96" r="5" fill="#d9f99d" />
+
+              <rect
+                x="82"
+                y="48"
+                width="166"
+                height="236"
+                rx="22"
+                fill="#0f3d37"
+                stroke="#1e7b70"
+                stroke-width="2.5"
+              />
+              <rect
+                x="102"
+                y="72"
+                width="126"
+                height="82"
+                rx="12"
+                fill="#092622"
+                stroke="#229183"
+                stroke-width="1.5"
+              />
+
+              <text
+                x="116"
+                y="102"
+                fill="#9fd5ce"
+                font-family="JetBrains Mono, monospace"
+                font-size="11"
+                font-weight="600"
+              >
+                TARGET: 500 mL
+              </text>
+              <text
+                x="116"
+                y="132"
+                fill="#d9f99d"
+                font-family="JetBrains Mono, monospace"
+                font-size="24"
+                font-weight="700"
+              >
+                13.00
+              </text>
+              <text
+                x="195"
+                y="132"
+                fill="#f59e0b"
+                font-family="JetBrains Mono, monospace"
+                font-size="11"
+                font-weight="600"
+              >
+                mL/s
+              </text>
+
+              <rect
+                x="102"
+                y="170"
+                width="126"
+                height="10"
+                rx="5"
+                fill="#092622"
+              />
+              <rect
+                x="102"
+                y="170"
+                width="92"
+                height="10"
+                rx="5"
+                fill="#d9f99d"
+              />
+
+              <circle cx="116" cy="208" r="6" fill="#34d399" />
+              <rect
+                x="130"
+                y="203"
+                width="46"
+                height="10"
+                rx="5"
+                fill="#185950"
+              />
+              <circle cx="116" cy="232" r="6" fill="#f59e0b" />
+              <rect
+                x="130"
+                y="227"
+                width="68"
+                height="10"
+                rx="5"
+                fill="#185950"
+              />
+
+              <rect
+                x="64"
+                y="278"
+                width="202"
+                height="18"
+                rx="9"
+                fill="#127a6e"
+              />
+
+              <path
+                d="M248 128 C295 128 310 164 310 212 C310 250 338 258 360 232"
+                stroke="#f59e0b"
+                stroke-width="12"
+                stroke-linecap="round"
+              />
+              <path
+                d="M352 238 L384 196 C389 190 398 192 400 200 L404 218 L368 250 Z"
+                fill="#d9f99d"
+              />
+
+              <path
+                d="M402 236 C402 236 388 255 388 266 C388 273.7 394.3 280 402 280 C409.7 280 416 273.7 416 266 C416 255 402 236 402 236 Z"
+                fill="#f59e0b"
+              />
+              <ellipse
+                cx="402"
+                cy="296"
+                rx="22"
+                ry="5"
+                fill="#f59e0b"
+                opacity="0.35"
+              />
+            </svg>
+
+            <div class="visual-caption">
+              <h1>Kontrol Pengisian Oil Presisi &amp; RealTime</h1>
+              <p>
+                Pantau status ESP32, atur volume, kalibrasi debit pompa, dan
+                ekspor laporan sesi langsung dari satu panel terpusat.
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Sisi Kanan: Kartu Login -->
+        <main class="card-side">
+          <div class="brand brand-mobile">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2.5C12 2.5 5.5 10.2 5.5 15a6.5 6.5 0 0 0 13 0C18.5 10.2 12 2.5 12 2.5Z"
+                  fill="#f59e0b"
+                />
+                <path
+                  d="M12 9.5c0 0-2.6 3.1-2.6 5.1a2.6 2.6 0 0 0 5.2 0c0-2-2.6-5.1-2.6-5.1Z"
+                  fill="#092622"
+                />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <strong>SmartOil</strong>
+              <span>DispenserIoT</span>
+            </span>
+          </div>
+
+          <section class="login-card" aria-labelledby="loginTitle">
+            <!-- Loading Overlay saat proses autentikasi & redirect -->
+            <div
+              id="loadingOverlay"
+              class="loading-overlay"
+              role="status"
+              aria-live="polite"
+              hidden
+            >
+              <div class="loader-ring" aria-hidden="true"></div>
+              <p id="loadingTitle" class="loading-title">
+                Memverifikasi Kredensial
+              </p>
+              <p id="loadingSub" class="loading-sub">AUTH SESSION CHECK...</p>
+            </div>
+
+            <div class="card-header">
+              <span class="card-badge">OPERATOR ACCESS</span>
+              <h2 id="loginTitle">Login to continue</h2>
+              <p>Masuk ke panel kendali SmartOil DispenserIoT</p>
+            </div>
+
+            <div
+              id="alertBox"
+              class="alert"
+              role="alert"
+              aria-live="assertive"
+              hidden
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                style="flex-shrink: 0; margin-top: 1px"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M12 8v4M12 16h.01"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span id="alertText"></span>
+            </div>
+
+            <form id="loginForm" novalidate>
+              <div class="field">
+                <label for="username" class="sr-only">Username</label>
+                <div class="pill-input-wrap">
+                  <span class="pill-icon-left" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <circle
+                        cx="12"
+                        cy="8"
+                        r="4"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      />
+                      <path
+                        d="M4 20c1.6-3.6 4.7-5.5 8-5.5s6.4 1.9 8 5.5"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="pill-input"
+                    placeholder="Username operator"
+                    autocomplete="username"
+                    required
+                    autofocus
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="password" class="sr-only">Password</label>
+                <div class="pill-input-wrap">
+                  <span class="pill-icon-left" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <rect
+                        x="4"
+                        y="11"
+                        width="16"
+                        height="9"
+                        rx="2"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      />
+                      <path
+                        d="M8 11V7a4 4 0 0 1 8 0v4"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="pill-input"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    id="togglePassword"
+                    class="toggle-pass"
+                    aria-label="Tampilkan password"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      id="eyeOpen"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      />
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="3"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      />
+                    </svg>
+                    <svg
+                      id="eyeClosed"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                      hidden
+                    >
+                      <path
+                        d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.8 21.8 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 5c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.49M1 1l22 22"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-meta">
+                <label class="remember-label">
+                  <input
+                    type="checkbox"
+                    id="remember"
+                    name="remember"
+                    checked
+                  />
+                  <span>Remember me</span>
+                </label>
+                <span class="meta-tag">7 hari sesi</span>
+              </div>
+
+              <button type="submit" id="submitBtn" class="btn-submit">
+                <span id="btnLabel">Masuk</span>
+                <span
+                  id="btnSpinner"
+                  class="spinner-sm"
+                  hidden
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </form>
+
+            <div class="card-footer">
+              <span>SmartOil DispenserIoT &bull; v1.1</span>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="/static/js/login.js" defer></script>
+  </body>
+</html>

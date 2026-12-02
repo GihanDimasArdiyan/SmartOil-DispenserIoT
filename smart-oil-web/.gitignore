@@ -1,0 +1,36 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python & Virtual Environment
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Mosquitto credentials & runtime data
+mosquitto/config/passwd
+mosquitto/data/
+mosquitto/log/
+
+# Local database & log files
+mysql_data/
+*.log
+*.sqlite3
+*.db
+
+# IDE & Editor
+.vscode/
+.idea/
+*.code-workspace
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,66 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: smartoil-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+
+  mysql:
+    image: mysql:8.0
+    container_name: smartoil-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD wajib diisi di .env}
+      MYSQL_DATABASE: ${DB_NAME:-smart_oil}
+      MYSQL_USER: ${DB_USER:?DB_USER wajib diisi di .env}
+      MYSQL_PASSWORD: ${DB_PASS:?DB_PASS wajib diisi di .env}
+      TZ: Asia/Jakarta
+    ports:
+      - "3312:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'mysqladmin ping -h 127.0.0.1 -uroot -p"$$MYSQL_ROOT_PASSWORD"',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+
+  backend:
+    build: ./backend
+    container_name: smartoil-backend
+    restart: unless-stopped
+    depends_on:
+      mosquitto:
+        condition: service_started
+      mysql:
+        condition: service_healthy
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      DEVICE_ID: ${DEVICE_ID:-dispenser-01}
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-smart_oil}
+      DB_USER: ${DB_USER:?DB_USER wajib diisi di .env}
+      DB_PASS: ${DB_PASS:?DB_PASS wajib diisi di .env}
+      TZ: Asia/Jakarta
+      DASHBOARD_USER: ${DASHBOARD_USER:-}
+      DASHBOARD_PASS: ${DASHBOARD_PASS:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./frontend:/app/frontend:ro
+
+volumes:
+  mosquitto_data:
+  mysql_data:
